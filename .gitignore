@@ -1,0 +1,17 @@
+# Telegram Session
+*.session
+*.session-journal
+
+# Config
+config.py
+
+# User data
+users.json
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+.env
