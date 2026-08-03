@@ -7,7 +7,8 @@ KEYWORDS = [
     # Telegram threat / leak terms
     "credential", "combo list", "database leak", "data dump", "dumped",
     "cvv", "credit card", "card dump", "dumps", "bin", "fullz",
-    "onion", "shop dumps", "generated cards", "cc|mm|yy|cvv",
+    "onion", "shop dumps", "generated cards", "cc|mm|yy|cvv","dark web", "darknet",
+    "onion", ".onion", "sell access", "initial access", "rdp access", "shell access",
 
     # Organization / industry keywords example
     "bank", "bank thailand",
