@@ -43,11 +43,11 @@ app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("stop", stop))
 
 # เช็ก RSS ทุก 5 นาที
-app.job_queue.run_repeating(
-    rss_job,
-    interval=CHECK_INTERVAL_SECONDS,
-    first=10,
-)
+#app.job_queue.run_repeating(
+#    rss_job,
+ #   interval=CHECK_INTERVAL_SECONDS,
+  #  first=10,
+#)
 
 # เช็ก Telegram Group/Channel ทุก 5 นาที
 app.job_queue.run_repeating(
