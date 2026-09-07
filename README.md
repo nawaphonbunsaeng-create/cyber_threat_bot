@@ -1,4 +1,4 @@
-# Cyber Threat Telegram Bot Refactor
+# Cyber Threat Telegram Bot Refactor (v0.0.2)
 
 ## วิธีรัน
 

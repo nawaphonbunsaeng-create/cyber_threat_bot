@@ -15,3 +15,6 @@ __pycache__/
 # Virtual Environment
 venv/
 .env
+
+# Claude
+.claude/
