@@ -1,5 +1,5 @@
 # ===== Telegram Bot Token จาก BotFather =====
-BOT_TOKEN = "8893167249:AAHtYQYfEHZGdo_2Vut2LWm-8vH0ZRQMvLM"
+BOT_TOKEN = " "
 
 # ===== Telegram API สำหรับอ่าน Group/Channel ด้วย Telethon =====
 API_ID = 12345678

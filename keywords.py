@@ -6,7 +6,7 @@ KEYWORDS = [
 
     # Telegram threat / leak terms
     "credential", "combo list", "database leak", "data dump", "dumped",
-    "cvv", "credit card", "card dump", "dumps", "bin", "fullz",
+    "cvv", "credit card", "card dump", "dumps", "bin", "fullz", "BIN",
     "onion", "shop dumps", "generated cards", "cc|mm|yy|cvv","dark web", "darknet",
     "onion", ".onion", "sell access", "initial access", "rdp access", "shell access", "target",
 
@@ -90,6 +90,7 @@ EVENT_RULES = {
             "generated cards",
             "cc|mm|yy|cvv",
             "bin",
+            "BIN",
         ],
         "min_matches": 2,
     },
@@ -104,6 +105,7 @@ EVENT_RULES = {
             "shopify payments",
             "stripe",
             "bin",
+            "BIN",
         ],
         "min_matches": 3,
     },
