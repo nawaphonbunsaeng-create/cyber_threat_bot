@@ -7,7 +7,7 @@
 pip install -r requirements.txt
 ```
 
-2. แก้ไฟล์ `config.py`
+2. กรอกค่าในไฟล์ `.env`
 - ใส่ `BOT_TOKEN`
 - ใส่ `API_ID`
 - ใส่ `API_HASH`
