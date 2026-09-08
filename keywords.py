@@ -1,22 +1,15 @@
-KEYWORDS = [
-    # General cyber news
-    "cve", "zero-day", "0day", "ransomware", "malware", "phishing", "hack",
-    "compromised", "breach", "data leak", "data exposure", "stolen data",
-    "database exposed", "exposed database", "credential leak",
+# คำเสริมที่ไม่ได้อยู่ใน CATEGORY_RULES/EVENT_RULES แต่ต้องการให้ด่านแรกรู้จัก
+EXTRA_FIRST_PASS_KEYWORDS = [
+    "hack", "compromised", "exposed database", "credential leak",
+    "dumped", "fullz", "initial access",
 
-    # Telegram threat / leak terms
-    "credential", "combo list", "database leak", "data dump", "dumped",
-    "cvv", "credit card", "card dump", "dumps", "bin", "fullz", "BIN",
-    "onion", "shop dumps", "generated cards", "cc|mm|yy|cvv","dark web", "darknet",
-    "onion", ".onion", "sell access", "initial access", "rdp access", "shell access", "target",
-
-    # Organization / industry keywords
-    "bank", "bank thailand",
+    # Thailand context
+    ".th", "co.th", "go.th", "or.th", "thailand", "thai bank",
 ]
 
 CATEGORY_RULES = {
     "Payment Card Leak / Carding": [
-        "cvv", "credit card", "card dump", "dumps", "generated cards", "cc|mm|yy|cvv", "bin"
+        "cvv", "credit card", "card dump", "generated cards", "cc|mm|yy|cvv", "bin"
     ],
     "Credential Leak": [
         "credential", "combo list", "email:password", "password leak", "account leak"
@@ -52,6 +45,12 @@ NEGATIVE_KEYWORDS = [
     "learn",
     "explained",
     "analysis",
+    "giveaway",
+    "promotion",
+    "subscribe",
+    "join our",
+    "advertisement",
+    "sponsor",
 ]
 
 
@@ -122,7 +121,6 @@ EVENT_RULES = {
             "rdp access",
             "shell access",
             "paid customers",
-            "contact",
         ],
         "min_matches": 2,
     },
@@ -152,3 +150,13 @@ SEVERITY_MAP = {
     "Phishing": "HIGH",
     "General Cyber Threat": "LOW",
 }
+
+
+# ด่านแรก (first-pass) ต้องรู้จักทุกคำที่ด่านสอง (CATEGORY_RULES/EVENT_RULES)
+# ใช้จริง ไม่งั้นข้อความจะไม่มีทางผ่านด่านแรกไปถึงด่านสองได้เลย
+# ประกอบจากแหล่งเดียวกันเสมอ กันหลุด sync ระหว่าง 2 ด่าน
+KEYWORDS = sorted(set(
+    EXTRA_FIRST_PASS_KEYWORDS
+    + [kw for keywords in CATEGORY_RULES.values() for kw in keywords]
+    + [kw for rule in EVENT_RULES.values() for kw in rule["keywords"]]
+))
