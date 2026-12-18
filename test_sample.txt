@@ -1,0 +1,4 @@
+Data leak detected.
+
+Customer data and employee data exposed.
+Leaked database containing stolen data.

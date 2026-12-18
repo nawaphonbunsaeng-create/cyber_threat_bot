@@ -34,20 +34,26 @@ _SEPARATOR_RE = re.compile(r"[._\-|/*+~]+")
 
 
 def normalize_text(text: str) -> str:
-    """ทำ text ให้เทียบ keyword ได้แม่นขึ้น กันหลบด้วย unicode/ตัวคั่นแทรก
+    """ปรับรูปแบบข้อความ โดยรักษาสระและวรรณยุกต์ภาษาไทยไว้"""
 
-    - NFKD: ตัวอักษร styled/full-width (𝗰𝘃𝘃, ｃｖｖ) กลับเป็นรูปมาตรฐาน
-    - ตัด combining mark (สระ/วรรณยุกต์ประกอบ, accent แปลกปน)
-    - แมป homoglyph (ซีริลลิก/กรีกหน้าตาคล้ายละติน) กลับเป็นละติน
-    - ไม่ยุบตัวคั่นตรงนี้ เพราะ keyword ที่มีวรรคเว้น (เช่น "credit card")
-      ยังต้องพึ่งช่องว่างจริงในการแมตช์
-    """
     if not text:
         return ""
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c))
+
+    text = unicodedata.normalize("NFKC", text)
+
+    # ลบ combining marks เฉพาะอักขระที่ไม่ใช่ภาษาไทย
+    text = "".join(
+        c for c in text
+        if not (
+            unicodedata.combining(c)
+            and not ("\u0e00" <= c <= "\u0e7f")
+        )
+    )
+
     text = text.translate(_HOMOGLYPH_MAP)
+
     return text.lower()
+
 
 
 # คำสั้นกว่านี้ (ตัวอักษรล้วน ไม่รวม boundary) ไม่ใช้ separator-fallback

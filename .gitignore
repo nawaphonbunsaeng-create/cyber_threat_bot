@@ -1,23 +1,12 @@
-# Telegram Session
+.env
+.env.*
 *.session
 *.session-journal
-
-# Config
-config.py
-
-# User data
+cyber_news_session*
 users.json
+test_users.json
 
-# Python Cache
+.venv/
+venv/
 __pycache__/
 *.pyc
-
-# Virtual Environment
-venv/
-.env
-
-# Claude
-.claude/
-
-data.txt
-*.pdf

@@ -1,0 +1,5 @@
+Cybersecurity Awareness Tutorial
+
+This tutorial explains how data leak incidents happen.
+It provides a guide about leaked database and stolen data.
+The purpose is education and security awareness.

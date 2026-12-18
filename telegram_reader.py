@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-
+from discord_webhook import send_discord_alert
 from telethon import TelegramClient
 
 from config import (
@@ -174,6 +174,9 @@ async def check_telegram_sources(context, users):
                 chat_id=int(chat_id),
                 text=_format_single(hit),
             )
+
+            send_discord_alert(hit)
+            
             users[chat_id]["sent_links"].append(hit["post_id"])
             sent_count += 1
 
